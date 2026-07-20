@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mukaro Paints | Interior &amp; Exterior Painting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --brown:#3A2417;
+    --paper:#FBF7F0;
+    --ochre:#E0A03C;
+    --orange:#D9642F;
+    --toffee:#8A5A2E;
+    --cream-line:rgba(58,36,23,0.15);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--brown);
+    font-family:'Archivo', sans-serif;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{
+    font-family:'Archivo Black', sans-serif;
+    text-transform:uppercase;
+    line-height:0.98;
+    letter-spacing:-0.01em;
+  }
+  .mono{font-family:'Space Mono', monospace;}
+  a{color:inherit;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--paper);
+    border-bottom:4px solid var(--brown);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:16px 32px; max-width:1180px; margin:0 auto;
+  }
+  .logo-img{height:40px; width:auto; display:block;}
+  nav ul{list-style:none; display:flex; gap:30px;}
+  nav a{text-decoration:none; font-size:0.85rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em;}
+  .nav-cta{
+    background:var(--orange); color:var(--paper); padding:11px 22px;
+    text-decoration:none; font-weight:800; font-size:0.82rem; text-transform:uppercase;
+    letter-spacing:0.03em; border:2px solid var(--brown);
+    box-shadow:4px 4px 0 var(--brown);
+    transition:transform .15s, box-shadow .15s;
+  }
+  .nav-cta:hover{transform:translate(2px,2px); box-shadow:2px 2px 0 var(--brown);}
+  @media(max-width:880px){ nav ul{display:none;} }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:64px 32px; max-width:1180px; margin:0 auto;
+    display:grid; grid-template-columns:1.15fr 0.85fr; gap:20px; align-items:end;
+  }
+  .hero .mono{display:block; font-size:0.8rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--orange); margin-bottom:14px; font-weight:700;}
+  .hero h1{font-size:5.4rem;}
+  .hero h1 .hi{color:var(--orange);}
+  .hero-side{border-left:4px solid var(--brown); padding-left:26px;}
+  .hero-side p{font-size:1.02rem; opacity:0.85; margin-bottom:22px;}
+  .btn-block{
+    display:inline-block; background:var(--brown); color:var(--paper);
+    padding:15px 26px; font-weight:800; text-transform:uppercase; font-size:0.85rem;
+    letter-spacing:0.03em; text-decoration:none; border:2px solid var(--brown);
+  }
+  .btn-block:hover{background:transparent; color:var(--brown);}
+
+  /* Roller stroke signature divider */
+  .roller{
+    height:90px; width:100%;
+    background:repeating-linear-gradient(90deg,
+      var(--orange) 0, var(--orange) 14%,
+      var(--ochre) 14%, var(--ochre) 28%,
+      var(--toffee) 28%, var(--toffee) 42%,
+      var(--brown) 42%, var(--brown) 56%,
+      var(--orange) 56%, var(--orange) 70%,
+      var(--ochre) 70%, var(--ochre) 84%,
+      var(--toffee) 84%, var(--toffee) 100%);
+    -webkit-mask-image: repeating-linear-gradient(180deg, black 0 3px, transparent 3px 7px);
+    mask-image: repeating-linear-gradient(180deg, black 0 3px, transparent 3px 7px);
+  }
+
+  /* ---------- MARQUEE ---------- */
+  .strip{
+    background:var(--brown); color:var(--paper);
+    padding:13px 0; overflow:hidden; white-space:nowrap;
+    border-top:4px solid var(--brown); border-bottom:4px solid var(--brown);
+  }
+  .strip-track{display:inline-block; animation:scroll 24s linear infinite; font-weight:800; text-transform:uppercase; font-size:0.85rem; letter-spacing:0.04em;}
+  .strip-track span{margin:0 24px;}
+  .strip-track span::after{content:"—"; margin-left:24px; color:var(--orange);}
+  @keyframes scroll{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:80px 0;}
+  .section-head{max-width:640px; margin-bottom:48px;}
+  .section-head .mono{color:var(--orange); font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; font-weight:700; display:block; margin-bottom:10px;}
+  .section-head h2{font-size:2.6rem;}
+
+  /* ---------- SERVICES: color-block cards ---------- */
+  .services-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  .service-card{
+    padding:28px 22px; min-height:220px; color:var(--paper);
+    display:flex; flex-direction:column; justify-content:space-between;
+    border:2px solid var(--brown);
+  }
+  .service-card:nth-child(1){background:var(--brown);}
+  .service-card:nth-child(2){background:var(--orange);}
+  .service-card:nth-child(3){background:var(--toffee);}
+  .service-card:nth-child(4){background:var(--ochre); color:var(--brown); border-color:var(--brown);}
+  .service-card .mono{font-size:0.72rem; opacity:0.8;}
+  .service-card h3{font-size:1.3rem; margin:14px 0 8px; text-transform:uppercase;}
+  .service-card p{font-size:0.86rem; opacity:0.92;}
+
+  /* ---------- PROCESS: gauge/ticks ---------- */
+  .process{background:var(--brown); color:var(--paper);}
+  .process .section-head .mono{color:var(--ochre);}
+  .process .section-head h2{color:var(--paper);}
+  .process-list{display:grid; grid-template-columns:repeat(4,1fr); gap:0; border-top:2px solid rgba(251,247,240,0.3);}
+  .step{padding:24px 20px 0 0; border-right:2px solid rgba(251,247,240,0.3);}
+  .step:last-child{border-right:none;}
+  .step .step-no{font-family:'Archivo Black',sans-serif; font-size:3rem; color:var(--orange); display:block;}
+  .step h3{font-size:1rem; margin:10px 0 8px; text-transform:uppercase;}
+  .step p{font-size:0.85rem; opacity:0.8;}
+
+  /* ---------- STATS ---------- */
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); border:2px solid var(--brown);}
+  .stat{padding:30px 22px; border-right:2px solid var(--brown);}
+  .stat:last-child{border-right:none;}
+  .stat .n{font-family:'Archivo Black',sans-serif; font-size:2.4rem; color:var(--orange);}
+  .stat .l{font-size:0.8rem; opacity:0.75; margin-top:4px; text-transform:uppercase; letter-spacing:0.03em;}
+
+  /* ---------- TESTIMONIAL ---------- */
+  .testimonial{max-width:760px; margin:0 auto; text-align:left; border-left:6px solid var(--orange); padding-left:30px;}
+  .testimonial blockquote{font-size:1.7rem; font-weight:600; line-height:1.35;}
+  .testimonial cite{display:block; margin-top:18px; font-style:normal; font-size:0.82rem; opacity:0.65;}
+
+  /* ---------- ABOUT ---------- */
+  .about{display:grid; grid-template-columns:0.85fr 1.15fr; gap:50px; align-items:center;}
+  .about-visual{
+    aspect-ratio:1/1; border:4px solid var(--brown); position:relative; overflow:hidden;
+    background:
+      radial-gradient(circle at 30% 30%, var(--ochre) 0 20%, transparent 21%),
+      radial-gradient(circle at 70% 60%, var(--orange) 0 24%, transparent 25%),
+      radial-gradient(circle at 45% 80%, var(--toffee) 0 16%, transparent 17%),
+      var(--brown);
+  }
+  .about p{margin-bottom:16px; opacity:0.85; font-size:1rem;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{background:var(--ochre);}
+  .contact .section-head .mono{color:var(--brown);}
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px;}
+  .contact-info div{margin-bottom:24px;}
+  .contact-info .l{font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; opacity:0.65; margin-bottom:6px; font-weight:700;}
+  .contact-info .v{font-size:1.15rem; font-weight:700;}
+  form{display:flex; flex-direction:column; gap:12px;}
+  form input, form textarea{
+    background:var(--paper); border:2px solid var(--brown); color:var(--brown);
+    padding:14px; font-family:'Archivo',sans-serif; font-size:0.92rem;
+  }
+  form textarea{min-height:100px; resize:vertical;}
+  form button{
+    background:var(--brown); color:var(--paper); border:2px solid var(--brown); padding:15px;
+    font-weight:800; font-size:0.9rem; text-transform:uppercase; letter-spacing:0.03em; cursor:pointer;
+  }
+  form button:hover{background:transparent; color:var(--brown);}
+
+  footer{padding:26px 0; text-align:center; font-size:0.78rem; opacity:0.6;}
+
+  @media(max-width:880px){
+    .hero{grid-template-columns:1fr; padding-top:40px;}
+    .hero h1{font-size:3rem;}
+    .hero-side{border-left:none; padding-left:0; border-top:4px solid var(--brown); padding-top:20px;}
+    .services-grid{grid-template-columns:1fr 1fr;}
+    .process-list{grid-template-columns:1fr 1fr;}
+    .step{border-right:none; border-bottom:2px solid rgba(251,247,240,0.3); padding-bottom:20px; margin-bottom:10px;}
+    .stats{grid-template-columns:1fr 1fr;}
+    .stat{border-bottom:2px solid var(--brown);}
+    .about{grid-template-columns:1fr;}
+    .contact-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <img src="mukaro-logo.png" alt="Mukaro Paints" class="logo-img">
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">Get a quote</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <span class="mono">Residential &amp; Commercial Painting</span>
+    <h1>Colour<br>done<br><span class="hi">right.</span></h1>
+  </div>
+  <div class="hero-side">
+    <p>Mukaro Paints mixes, matches, and applies colour across the city — from single-room refreshes to full commercial repaints. Careful prep, clean lines, no shortcuts.</p>
+    <a class="btn-block" href="#contact">Request a free estimate</a>
+  </div>
+</section>
+
+<div class="roller"></div>
+
+<div class="strip">
+  <div class="strip-track">
+    <span>INTERIOR PAINTING</span><span>EXTERIOR PAINTING</span><span>CABINET REFINISHING</span><span>COMMERCIAL CONTRACTS</span><span>COLOUR CONSULTATION</span><span>DRYWALL &amp; PREP REPAIR</span>
+    <span>INTERIOR PAINTING</span><span>EXTERIOR PAINTING</span><span>CABINET REFINISHING</span><span>COMMERCIAL CONTRACTS</span><span>COLOUR CONSULTATION</span><span>DRYWALL &amp; PREP REPAIR</span>
+  </div>
+</div>
+
+<section id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="mono">What we do</span>
+      <h2>Four ways we change a space</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="mono">01</span>
+        <div>
+          <h3>Interior</h3>
+          <p>Living rooms, bedrooms, kitchens — precise cutting-in and durable finishes.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <span class="mono">02</span>
+        <div>
+          <h3>Exterior</h3>
+          <p>Weatherproof coatings for siding, brick, and trim that hold colour through the seasons.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <span class="mono">03</span>
+        <div>
+          <h3>Cabinets</h3>
+          <p>Sprayed, factory-smooth finishes without the cost of a full replacement.</p>
+        </div>
+      </div>
+      <div class="service-card">
+        <span class="mono">04</span>
+        <div>
+          <h3>Commercial</h3>
+          <p>Offices, retail units, and multi-unit properties, scheduled around your hours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="mono">How a project runs</span>
+      <h2>Four stages, start to finish</h2>
+    </div>
+    <div class="process-list">
+      <div class="step">
+        <span class="step-no">01</span>
+        <h3>Consultation</h3>
+        <p>We walk the space, talk colour and finish, and give a written estimate.</p>
+      </div>
+      <div class="step">
+        <span class="step-no">02</span>
+        <h3>Prep</h3>
+        <p>Surfaces cleaned, sanded, patched, and taped. Good prep is most of the job.</p>
+      </div>
+      <div class="step">
+        <span class="step-no">03</span>
+        <h3>Paint</h3>
+        <p>Two coats, straight lines, daily clean-up so your space stays livable.</p>
+      </div>
+      <div class="step">
+        <span class="step-no">04</span>
+        <h3>Walkthrough</h3>
+        <p>We inspect every wall with you before calling it done.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div class="n">14 yrs</div><div class="l">In business</div></div>
+      <div class="stat"><div class="n">1,200+</div><div class="l">Projects done</div></div>
+      <div class="stat"><div class="n">4.9 / 5</div><div class="l">Client rating</div></div>
+      <div class="stat"><div class="n">2 yr</div><div class="l">Warranty</div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="testimonial">
+      <blockquote>"They finished our office repaint over a single weekend so we never lost a business day. Cleanest crew we've ever had in the building."</blockquote>
+      <cite>— Property Manager, Commercial Client</cite>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="about-visual"></div>
+    <div>
+      <span class="mono" style="color:var(--orange); text-transform:uppercase; font-size:0.78rem; letter-spacing:0.14em; font-weight:700;">About Mukaro Paints</span>
+      <h2 style="font-size:2.3rem; margin:10px 0 18px;">Local. Licensed.<br>Particular about edges.</h2>
+      <p>Mukaro Paints is a small crew of painters who got tired of seeing rushed jobs pass as "professional." We're fully licensed and insured, and every project gets the same prep standards we'd use in our own homes.</p>
+      <p>We keep our client list small enough that the same lead painter who quotes your job is the one who finishes it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="mono">Let's talk colour</span>
+      <h2>Request your free estimate</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div>
+          <div class="l">Phone</div>
+          <div class="v">0789 895 759 &nbsp;/&nbsp; 0772 401 203</div>
+        </div>
+        <div>
+          <div class="l">Email</div>
+          <div class="v">mukarostephenjnr@gmail.com</div>
+        </div>
+        <div>
+          <div class="l">Service Area</div>
+          <div class="v">Citywide &amp; surrounding suburbs</div>
+        </div>
+        <div>
+          <div class="l">Hours</div>
+          <div class="v">Mon–Sat, 7:30am – 6:00pm</div>
+        </div>
+      </div>
+      <form onsubmit="event.preventDefault(); this.querySelector('button').textContent='Sent — we\'ll be in touch';">
+        <input type="text" placeholder="Full name" required>
+        <input type="email" placeholder="Email address" required>
+        <input type="text" placeholder="Property type (home / office / etc.)">
+        <textarea placeholder="Tell us about the project"></textarea>
+        <button type="submit">Send request</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Mukaro Paints — Service area and hours are placeholders, ready to be replaced with your own.
+</footer>
+
+</body>
+</html>
